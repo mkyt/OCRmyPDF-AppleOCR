@@ -43,6 +43,8 @@ Loading the plugin explicitly with `--plugin ocrmypdf_appleocr` still works, and
 
 Automatic language detection (`und`) is **not supported** in `livetext` mode. `und` is also only accepted as the *sole* language: combining it with other language codes (e.g. `-l und -l eng`) is an error — use specific language codes instead.
 
+When `--deskew` is enabled, Tesseract estimates the skew angle even though Apple Vision still performs OCR. Install Tesseract and its data for the selected language; with `-l und`, Tesseract uses its default language (`eng`) for angle estimation.
+
 ### Recognition Modes
 
 The `fast` and `accurate` modes use [VNRecognizeTextRequest](https://developer.apple.com/documentation/vision/vnrecognizetextrequest?language=objc) from Apple's Vision framework.
