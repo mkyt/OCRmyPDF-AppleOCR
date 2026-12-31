@@ -157,7 +157,12 @@ class AppleOCREngine(OcrEngine):
 
     @staticmethod
     def get_deskew(input_file, options) -> float:
-        return 0.0
+        return tesseract.get_deskew(
+            input_file,
+            languages=[] if is_undetermined_language(options) else options.languages,
+            engine_mode=options.tesseract_oem,
+            timeout=options.tesseract_non_ocr_timeout,
+        )
 
     @staticmethod
     def generate_hocr(input_file, output_hocr, output_text, options):
